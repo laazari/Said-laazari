@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Said Laaziri - متجر منتجات مميزة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --accent-color: #f39c12;
+            --light-color: #ecf0f1;
+            --whatsapp-color: #25D366;
+            --email-color: #EA4335;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* الهيدر */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--accent-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-right: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+        
+        .admin-link {
+            background: var(--accent-color);
+            padding: 8px 15px;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+        
+        /* الهيرو */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* المنتجات */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            color: var(--primary-color);
+            font-size: 2rem;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .product-price {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            margin: 15px 0;
+        }
+        
+        /* أزرار الطلب */
+        .order-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .btn-whatsapp {
+            background: var(--whatsapp-color);
+            color: white;
+            flex: 1;
+        }
+        
+        .btn-email {
+            background: var(--email-color);
+            color: white;
+            flex: 1;
+        }
+        
+        .btn-whatsapp:hover {
+            background: #1da851;
+            transform: translateY(-3px);
+        }
+        
+        .btn-email:hover {
+            background: #d23a2e;
+            transform: translateY(-3px);
+        }
+        
+        /* قسم الطلبات السريعة */
+        .quick-order {
+            background: var(--light-color);
+            padding: 50px 0;
+            text-align: center;
+        }
+        
+        .qr-code {
+            max-width: 200px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .qr-code img {
+            width: 100%;
+            height: auto;
+        }
+        
+        /* الفوتر */
+        footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+        
+        .footer-column p {
+            margin-bottom: 10px;
+            color: #ddd;
+        }
+        
+        .contact-info {
+            margin-top: 20px;
+        }
+        
+        .contact-info div {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-info i {
+            margin-left: 10px;
+            width: 20px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--accent-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* تصميم متجاوب */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .hero {
+                padding: 70px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .order-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-store"></i>
+                    Said <span>Laaziri</span>
+                </a>
+                
+                <nav>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#products">المنتجات</a></li>
+                        <li><a href="#order">كيفية الطلب</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>مرحباً بكم في متجر Said Laaziri</h1>
+            <p>اكتشف مجموعة مميزة من المنتجات عالية الجودة بأسعار تنافسية</p>
+            <a href="#products" class="btn" style="background: var(--accent-color); color: white; padding: 15px 30px;">تصفح المنتجات</a>
+        </div>
+    </section>
+
+    <!-- المنتجات -->
+    <section id="products">
+        <div class="container">
+            <h2 class="section-title">منتجاتنا المميزة</h2>
+            
+            <div class="products-grid" id="productsContainer">
+                <!-- المنتجات تضاف تلقائياً بالجافاسكريبت -->
+            </div>
+        </div>
+    </section>
+
+    <!-- الطلبات السريعة -->
+    <section class="quick-order" id="order">
+        <div class="container">
+            <h2 class="section-title">كيفية الطلب</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 30px; max-width: 800px; margin: 0 auto 30px;">
+                اختر طريقة الطلب المناسبة لك: إما عبر واتساب أو عبر البريد الإلكتروني
+            </p>
+            
+            <div class="qr-code">
+                <h3 style="color: var(--primary-color); margin-bottom: 15px;">اسألنا على واتساب</h3>
+                <!-- ضع هنا صورة QR كود لواتسابك -->
+                <div style="background: #25D366; color: white; padding: 10px; border-radius: 5px; margin: 15px 0;">
+                    <i class="fab fa-whatsapp"></i> +212 693-771828
+                </div>
+                <p style="font-size: 0.9rem; color: #666;">
+                    صور هذا الكود بكاميرا واتساب أو اضغط على الرابط
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- اتصل بنا -->
+    <section id="contact" style="padding: 80px 0;">
+        <div class="container">
+            <h2 class="section-title">اتصل بنا</h2>
+            
+            <div style="max-width: 800px; margin: 0 auto; background: white; padding: 40px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.05);">
+                <h3 style="color: var(--primary-color); margin-bottom: 30px; text-align: center;">خيارات التواصل</h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+                    <div style="text-align: center;">
+                        <div style="background: var(--whatsapp-color); color: white; width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 1.8rem;">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <h4 style="color: var(--primary-color); margin-bottom: 10px;">واتساب</h4>
+                        <p>للطلبات السريعة والاستفسارات</p>
+                        <a href="https://wa.me/212693771828" class="btn btn-whatsapp" style="margin-top: 15px;">
+                            <i class="fab fa-whatsapp"></i> راسلنا على واتساب
+                        </a>
+                    </div>
+                    
+                    <div style="text-align: center;">
+                        <div style="background: var(--email-color); color: white; width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 1.8rem;">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h4 style="color: var(--primary-color); margin-bottom: 10px;">البريد الإلكتروني</h4>
+                        <p>للطلبات الرسمية والفواتير</p>
+                        <a href="mailto:sailaazari9@gmail.com" class="btn btn-email" style="margin-top: 15px;">
+                            <i class="fas fa-envelope"></i> أرسل بريداً إلكترونياً
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>عن المتجر</h3>
+                    <p>متجر Said Laaziri يقدم أفضل المنتجات بجودة عالية وأسعار مناسبة مع خدمة عملاء ممتازة.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>معلومات الاتصال</h3>
+                    <div class="contact-info">
+                        <div>
+                            <i class="fas fa-phone"></i>
+                            <span>+212 693-771828</span>
+                        </div>
+                        <div>
+                            <i class="fas fa-envelope"></i>
+                            <span>sailaazari9@gmail.com</span>
+                        </div>
+                        <div>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>المغرب</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>مواعيد العمل</h3>
+                    <p>السبت - الخميس: 9:00 ص - 8:00 م</p>
+                    <p>الجمعة: 10:00 ص - 6:00 م</p>
+                    <p>التوصيل خلال 24-48 ساعة</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2023 Said Laaziri</p>
+                <p>تم التطوير بواسطة Said Laaziri</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // بيانات المنتجات
+        const products = [
+            {
+                id: 1,
+                name: "ساعة ذكية فاخرة",
+                description: "ساعة ذكية بميزات متقدمة تتبع الصحة واللياقة البدنية",
+                price: "199.99 درهم",
+                image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 2,
+                name: "سماعات رأس لاسلكية",
+                description: "سماعات عالية الجودة مع إلغاء الضوضاء النشط",
+                price: "149.99 درهم",
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 3,
+                name: "هاتف ذكي",
+                description: "هاتف ذكي بأحدث المعالجات وكاميرا متطورة",
+                price: "2,499.99 درهم",
+                image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 4,
+                name: "سماعة بلوتوث",
+                description: "سماعة بلوتوث مقاومة للماء مع صوت عالي الجودة",
+                price: "89.99 درهم",
+                image: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            }
+        ];
+
+        // عرض المنتجات
+        function displayProducts() {
+            const container = document.getElementById('productsContainer');
+            container.innerHTML = '';
+            
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <p>${product.description}</p>
+                        <div class="product-price">${product.price}</div>
+                        <div class="order-buttons">
+                            <button class="btn btn-whatsapp" onclick="orderViaWhatsApp('${product.name}', '${product.price}')">
+                                <i class="fab fa-whatsapp"></i> واتساب
+                            </button>
+                            <button class="btn btn-email" onclick="orderViaEmail('${product.name}', '${product.price}')">
+                                <i class="fas fa-envelope"></i> إيميل
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(productCard);
+            });
+        }
+
+        // طلب عبر واتساب
+        function orderViaWhatsApp(productName, price) {
+            const phone = "212693771828";
+            const message = `السلام عليكم، أريد طلب المنتج التالي:\n\n📦 المنتج: ${productName}\n💰 السعر: ${price}\n\nاسمي: \nرقم هاتفي: \nعنواني: `;
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        // طلب عبر إيميل
+        function orderViaEmail(productName, price) {
+            const email = "sailaazari9@gmail.com";
+            const subject = `طلب جديد: ${productName}`;
+            const body = `أريد طلب المنتج التالي:\n\nالمنتج: ${productName}\nالسعر: ${price}\n\nاسمي: \nرقم هاتفي: \nعنواني: \n\nملاحظات إضافية: `;
+            const url = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.location.href = url;
+        }
+
+        // حفظ الطلبات في localStorage
+        function saveOrder(productName, price, method) {
+            const order = {
+                id: Date.now(),
+                product: productName,
+                price: price,
+                method: method,
+                date: new Date().toLocaleString('ar-MA'),
+                status: 'جديد'
+            };
+            
+            let orders = JSON.parse(localStorage.getItem('saidLaaziriOrders')) || [];
+            orders.push(order);
+            localStorage.setItem('saidLaaziriOrders', JSON.stringify(orders));
+            
+            // إشعار
+            alert(`تم إرسال طلبك ${method === 'whatsapp' ? 'عبر واتساب' : 'عبر البريد الإلكتروني'}`);
+        }
+
+        // تحديث أزرار الطلب لحفظ الطلبات
+        function updateOrderButtons() {
+            document.querySelectorAll('.btn-whatsapp').forEach(btn => {
+                btn.onclick = function() {
+                    const productCard = this.closest('.product-card');
+                    const productName = productCard.querySelector('.product-title').textContent;
+                    const price = productCard.querySelector('.product-price').textContent;
+                    saveOrder(productName, price, 'whatsapp');
+                    orderViaWhatsApp(productName, price);
+                };
+            });
+            
+            document.querySelectorAll('.btn-email').forEach(btn => {
+                btn.onclick = function() {
+                    const productCard = this.closest('.product-card');
+                    const productName = productCard.querySelector('.product-title').textContent;
+                    const price = productCard.querySelector('.product-price').textContent;
+                    saveOrder(productName, price, 'email');
+                    orderViaEmail(productName, price);
+                };
+            });
+        }
+
+        // تهيئة الموقع عند التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            displayProducts();
+            updateOrderButtons();
+            
+            // إضافة صفحة إدارة بسيطة
+            const adminLink = document.createElement('a');
+            adminLink.href = "#";
+            adminLink.className = "admin-link";
+            adminLink.style.color = "white";
+            adminLink.textContent = "إدارة الطلبات";
+            adminLink.onclick = function(e) {
+                e.preventDefault();
+                showOrders();
+            };
+            
+            const nav = document.querySelector('nav ul');
+            const li = document.createElement('li');
+            li.appendChild(adminLink);
+            nav.appendChild(li);
+        });
+
+        // عرض الطلبات
+        function showOrders() {
+            const orders = JSON.parse(localStorage.getItem('saidLaaziriOrders')) || [];
+            
+            if (orders.length === 0) {
+                alert('لا توجد طلبات حتى الآن');
+                return;
+            }
+            
+            let message = '📋 طلبات الزبائن:\n\n';
+            orders.forEach((order, index) => {
+                message += `${index + 1}. ${order.product} - ${order.price}\n`;
+                message += `   الطريقة: ${order.method === 'whatsapp' ? 'واتساب' : 'إيميل'}\n`;
+                message += `   التاريخ: ${order.date}\n`;
+                message += `   الحالة: ${order.status}\n\n`;
+            });
+            
+            alert(message);
+        }
+    </script>
+</body>
+</html>
